@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Red Tools Hub | Mobile</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #ff0000;
+            --primary-glow: rgba(255, 0, 0, 0.5);
+            --bg-dark: #0a0a0a;
+            --card-bg: #151515;
+        }
+
+        /* Reset Dasar untuk cegah overflow */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box; /* Kunci agar padding tidak merusak lebar */
+        }
+
+        html, body {
+            width: 100%;
+            overflow-x: hidden; /* Anti scroll kanan */
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            font-family: 'Rajdhani', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* ===== GATE SCREEN (VERIFIKASI) ===== */
+        #gate {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            padding: 20px;
+        }
+
+        .gate-box {
+            width: 100%;
+            max-width: 320px;
+            text-align: center;
+            padding: 30px 20px;
+            border: 2px solid var(--primary);
+            border-radius: 15px;
+            box-shadow: 0 0 20px var(--primary-glow);
+        }
+
+        #gate h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .btn-enter {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            width: 100%;
+            padding: 25px 15px;
+            text-align: center;
+            background: linear-gradient(to bottom, #1a0000, transparent);
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: var(--primary);
+            text-shadow: 0 0 10px var(--primary);
+        }
+
+        /* ===== KONTEN UTAMA ===== */
+        .container {
+            width: 100%;
+            padding: 0 15px; /* Margin aman di kiri kanan */
+        }
+
+        /* Video Box - Dioptimalkan untuk HP */
+        .video-box {
+            width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #333;
+            background: #000;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+
+        video {
+            width: 100%;
+            display: block;
+            aspect-ratio: 16 / 9; /* Menjaga proporsi di HP */
+            object-fit: cover;
+        }
+
+        /* Grid Tools - Responsif Android */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* 2 kolom di HP */
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .tool-card {
+            background: var(--card-bg);
+            padding: 20px 10px;
+            text-align: center;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #fff;
+            border: 1px solid #222;
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tool-card:active { /* Efek saat ditekan di layar sentuh */
+            transform: scale(0.95);
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .tool-card span {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 15px;
+            font-size: 0.8rem;
+            color: #555;
+            border-top: 1px solid #222;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="gate">
+        <div class="gate-box">
+            <h2>ACCESS REQUIRED</h2>
+            <button class="btn-enter" onclick="enterSite()">MASUK SEKARANG</button>
+        </div>
+    </div>
+
+    <header>
+        <div class="logo">Xvoid Verse-<span>TOOLS</span></div>
+    </header>
+
+    <div class="container">
+        <div class="video-box">
+            <video id="myVideo" loop playsinline>
+                <source src="https://xvoiddevelopment.github.io/EYESS/EYES.mp4" type="video/mp4">
+            </video>
+        </div>
+
+        <div class="tools-grid">
+            <a href="https://www.xnxx.com" class="tool-card"><span>XNXX</span></a>
+            <a href="https://www.google.com/android/find" class="tool-card"><span>FIND DEVICE</span></a>
+            <a href="https://www.virustotal.com" class="tool-card"><span>CEK VIRUS</span></a>
+            <a href="https://github.com" class="tool-card"><span>GitHub</span></a>
+            <a href="https://www.online-calculator.com/full-screen-calculator/" class="tool-card"><span>Kalkulator</span></a>
+            <a href="https://spotdown.org" class="tool-card"><span>Spotify downloader</span></a>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 RED TOOLS HUB<br>Optimized for Android Devices
+    </footer>
+
+    <script>
+        function enterSite() {
+            const gate = document.getElementById('gate');
+            const video = document.getElementById('myVideo');
+            
+            // Hilangkan gate dengan transisi halus
+            gate.style.transition = "0.5s";
+            gate.style.opacity = "0";
+            
+            setTimeout(() => {
+                gate.style.display = "none";
+                // Play video (suara diaktifkan setelah klik user agar tidak diblokir Android)
+                video.muted = false;
+                video.play();
+            }, 500);
+        }
+    </script>
+</body>
+</html>
